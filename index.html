@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Проект — Хаджимурад Галаев</title>
+  <style>
+    /* 
+      =============================================
+      Автор: Хаджимурад Галаев
+      Работа выполнена самостоятельно
+      =============================================
+    */
+
+    /* ============= ОБЩИЕ СТИЛИ ============= */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcfcfc;
+      margin: 0;
+      padding: 0;
+      width: 98vw;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    /* ============= ШАПКА ============= */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .logo-title {
+      color: #666;
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .search-box {
+      width: 160px;
+      height: 26px;
+      border: 1px solid #b3b3b3;
+      background-color: #f7f7f7;
+      padding: 0 8px;
+      border-radius: 3px;
+    }
+
+    .action-button {
+      background-color: #51d6ff;
+      border: none;
+      width: 42px;
+      height: 26px;
+      color: white;
+      font-weight: 600;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    /* ============= ГЛАВНАЯ НАВИГАЦИЯ ============= */
+    .primary-nav {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      height: 34px;
+      align-items: center;
+      background-color: #f7f7f7;
+      text-align: center;
+      color: #b1b1b1;
+      font-weight: 600;
+      border: 1px solid #e6e6e6;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    .nav-active {
+      background-color: #51d6ff;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      transition: transform 0.4s ease;
+      border-radius: 3px;
+    }
+
+    .nav-active:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      transition: all 0.4s ease;
+      border-radius: 3px;
+    }
+
+    .nav-item:hover {
+      background-color: #51d6ff;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ============= ГЕРОЙ-БЛОК ============= */
+    .hero-banner {
+      width: 100%;
+      height: 300px;
+      background-color: #e6e6e6;
+      position: relative;
+      margin-top: 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .hero-content {
+      padding: 30px 0 0 80px;
+      width: 50%;
+    }
+
+    .hero-heading {
+      font-size: 25px;
+      color: #666;
+      margin: 0 0 8px 0;
+      font-weight: normal;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: #999;
+      font-weight: 300;
+      margin: 0;
+    }
+
+    .hero-image {
+      width: 50%;
+      padding-left: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      max-width: 90%;
+      height: auto;
+    }
+
+    /* ============= НАВИГАЦИЯ ВНУТРИ ГЕРОЯ ============= */
+    .hero-footer-nav {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 35px;
+      background-color: #e6e6e6;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      padding: 0 20px;
+      box-sizing: border-box;
+      border-top: 1px solid #b3b3b3;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+    }
+
+    .nav-link.highlight,
+    .nav-link.secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease, color 0.3s;
+    }
+
+    .nav-link.highlight::before,
+    .nav-link.secondary::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #00bfff;
+      margin-right: 8px;
+      border-radius: 50%;
+    }
+
+    .nav-link.highlight {
+      color: #00bfff;
+    }
+
+    .nav-link.highlight:hover,
+    .nav-link.secondary:hover {
+      color: #00bfff;
+      transform: translateY(-2px);
+    }
+
+    /* ============= СЕТКА КОНТЕНТА ============= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      border-radius: 5px;
+    }
+
+    .card-title {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: bold;
+      color: #00bfff;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #00bfff;
+      margin-right: 8px;
+      border-radius: 50%;
+    }
+
+    .card-text {
+      font-size: 12px;
+      color: #666;
+      margin: 0 0 15px 0;
+      text-align: center;
+    }
+
+    .read-more-link {
+      margin-top: auto;
+      color: #00bfff;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .read-more-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ============= ПОДВАЛ ============= */
+    footer {
+      width: 100%;
+      background-color: #e6e6e6;
+      text-align: center;
+      padding: 20px 0 30px;
+      margin-top: 20px;
+      border-radius: 6px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .footer-col h4 {
+      color: #00bfff;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .footer-col p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .author-line {
+      font-size: 12px;
+      color: #777;
+      font-style: italic;
+      margin-top: 15px;
+    }
+
+    .divider {
+      width: 80%;
+      height: 2px;
+      background-color: #666;
+      margin: 12px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <h1 class="logo-title">Project Name</h1>
+    <div>
+      <input type="text" class="search-box" placeholder="Поиск..." />
+      <button class="action-button">GO</button>
+    </div>
+  </header>
+
+  <nav class="primary-nav">
+    <div class="nav-active">Главная</div>
+    <div class="nav-item">Блог</div>
+    <div class="nav-item">Услуги</div>
+    <div class="nav-item">Портфолио</div>
+    <div class="nav-item">Команда</div>
+    <div class="nav-item">Контакты</div>
+    <div class="nav-item">О нас</div>
+    <div class="nav-item">Поддержка</div>
+  </nav>
+
+  <div class="hero-banner">
+    <div class="hero-content">
+      <h2 class="hero-heading">Fusce dapibus, tellus ac</h2>
+      <p class="hero-desc">Etiam porta sem malesuada magna mollis euismod.</p>
+    </div>
+    <div class="hero-image">
+      <!-- Замени src на путь к твоей image.png, если локально -->
+      <img src="image.png" alt="Изображение">
+    </div>
+
+    <div class="hero-footer-nav">
+      <div class="nav-link highlight">Praesent commodo</div>
+      <div class="nav-link secondary">Pellentesque ornare</div>
+      <div class="nav-link secondary">Donec id elit</div>
+      <div class="nav-link secondary">Integer posuere</div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <h3 class="card-title">Card One</h3>
+      <p class="card-text">Cras justo odio, dapibus ac facilisis in, egestas eget quam.</p>
+      <a href="#" class="read-more-link">Read more</a>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Card Two</h3>
+      <p class="card-text">Cras justo odio, dapibus ac facilisis in, egestas eget quam.</p>
+      <a href="#" class="read-more-link">Read more</a>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Card Three</h3>
+      <p class="card-text">Cras justo odio, dapibus ac facilisis in, egestas eget quam.</p>
+      <a href="#" class="read-more-link">Read more</a>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Card Four</h3>
+      <p class="card-text">Cras justo odio, dapibus ac facilisis in, egestas eget quam.</p>
+      <a href="#" class="read-more-link">Read more</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Column 1</h4>
+        <p>Информация</p>
+      </div>
+      <div class="footer-col">
+        <h4>Column 2</h4>
+        <p>Ссылки</p>
+      </div>
+      <div class="footer-col">
+        <h4>Column 3</h4>
+        <p>Данные</p>
+      </div>
+      <div class="footer-col">
+        <h4>Column 4</h4>
+        <p>Контакты</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="author-line">
+      Дизайн и вёрстка: Хаджимурад Галаев
+    </div>
+  </footer>
+
+</body>
+</html>
